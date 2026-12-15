@@ -1,0 +1,255 @@
+/* CV A4 a una pagina; stampato in PDF con Chrome headless (vedi README) */
+@page {
+  size: A4;
+  margin: 0;
+}
+:root {
+  --ink: #121631;
+  --muted: #565d7e;
+  --line: #dcdfeb;
+  --accent: #3f5bea;
+  --accent-soft: #e6eafe;
+  --side: #f4f5fa;
+  /* ritmo verticale unico */
+  --gap-section: 5mm;
+  --gap-item: 3.4mm;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  width: 210mm;
+  height: 297mm;
+}
+body {
+  font-family: "Figtree", sans-serif;
+  color: var(--ink);
+  font-size: 7.9pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  position: relative;
+  overflow: hidden;
+}
+.stripe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6.2mm;
+  background: var(--accent);
+}
+.page {
+  padding: 8mm 10mm 0 16.5mm;
+  height: 297mm;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 6mm;
+  padding-bottom: 3.5mm;
+  border-bottom: 1px solid var(--line);
+}
+header img {
+  width: 22mm;
+  height: 22mm;
+  object-fit: cover;
+  border-radius: 5mm;
+}
+.who {
+  flex: 1;
+}
+.who h1 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 26pt;
+  letter-spacing: -0.5pt;
+  line-height: 1.05;
+}
+.who h1 span {
+  color: var(--accent);
+}
+.who p {
+  color: var(--accent);
+  font-size: 10.5pt;
+  margin-top: 1.5mm;
+}
+.contacts {
+  text-align: right;
+  color: var(--muted);
+  font-size: 8pt;
+  line-height: 1.5;
+}
+.contacts b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+h2 {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 500;
+  font-size: 7.4pt;
+  letter-spacing: 2.2pt;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: var(--gap-section) 0 2.2mm;
+}
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 8mm;
+}
+.note {
+  background: var(--accent-soft);
+  border-radius: 2mm;
+  padding: 1.8mm 3.5mm;
+  margin-top: 3mm;
+  font-weight: 600;
+  font-size: 7.8pt;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 57mm;
+  gap: 6.5mm;
+  align-content: start;
+  flex: 1;
+  margin-top: var(--gap-section);
+}
+main > h2:first-child,
+aside > h2:first-child {
+  margin-top: 0;
+}
+.job,
+.edu {
+  margin-bottom: var(--gap-item);
+}
+.edu:last-child {
+  margin-bottom: 0;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+.row h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 9.8pt;
+  line-height: 1.2;
+}
+/* formazione: titolo su una riga a tutta larghezza, data accanto all'istituto */
+.edu h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 9.2pt;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7pt;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.org {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 7.9pt;
+  margin: 0.4mm 0 1.2mm;
+}
+.tag {
+  display: inline-block;
+  vertical-align: 0.25em;
+  margin-left: 2mm;
+  font-family: "Figtree", sans-serif;
+  color: var(--accent);
+  line-height: 1.5;
+  padding: 0 1.4mm;
+  border-radius: 1.2mm;
+  background: var(--accent-soft);
+  font-size: 6.8pt;
+  font-weight: 600;
+}
+.edu .org {
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 0;
+}
+ul {
+  list-style: none;
+}
+li {
+  position: relative;
+  padding-left: 4mm;
+  margin-bottom: 0.45mm;
+}
+li:last-child {
+  margin-bottom: 0;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: 0.6mm;
+  top: 1.6mm;
+  width: 1.3mm;
+  height: 1.3mm;
+  border-radius: 50%;
+  background: #9aa8f3;
+}
+
+aside {
+  background: var(--side);
+  border-radius: 4mm;
+  padding: 4mm 4.2mm;
+  align-self: start;
+}
+aside h4 {
+  font-weight: 600;
+  font-size: 8pt;
+  margin: 2.8mm 0 1.4mm;
+}
+aside h2 + h4 {
+  margin-top: 0;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3mm 1.1mm;
+}
+.tags span {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1.6mm;
+  padding: 0.2mm 1.4mm;
+  font-size: 7.3pt;
+}
+aside li {
+  margin-bottom: 1.1mm;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 2mm;
+  padding: 1.8mm 0 4mm;
+  color: var(--muted);
+  font-size: 6.6pt;
+  line-height: 1.4;
+}
