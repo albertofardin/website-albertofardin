@@ -184,6 +184,19 @@
     background: color-mix(in srgb, var(--paper) 88%, transparent);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
+    transition:
+      background 0.3s,
+      border-color 0.3s;
+  }
+  /* In cima alla pagina il nome è già nell'h1: barra trasparente, nome nascosto (classe messa dallo script). */
+  .nav.top {
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+  .nav.top b {
+    opacity: 0;
+    transform: translateY(6px);
   }
   .nav .wrap {
     display: flex;
@@ -195,6 +208,9 @@
   .nav b {
     font: 700 1.05rem/1 var(--f-display);
     letter-spacing: -0.01em;
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
   }
   .nav ul {
     list-style: none;
@@ -1945,6 +1961,10 @@
 </dialog>
 
 <script>
+  const nav = document.querySelector(".nav");
+  new IntersectionObserver(([e]) =>
+    nav.classList.toggle("top", e.isIntersecting),
+  ).observe(document.querySelector(".hero h1"));
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   function select(tab) {
     tabs.forEach((t) => {
