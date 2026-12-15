@@ -27,7 +27,7 @@ Per convertire nuove immagini in WebP usa `cwebp`, per esempio `cwebp -q 72 -res
 
 Automatica: ogni push su `main` avvia `.github/workflows/deploy.yml`, che carica via FTPS sul server Seeweb il contenuto del repo. Carica solo i file cambiati e non cancella file che non ha caricato lui. Si può rilanciare a mano da GitHub → Actions → Deploy → Run workflow.
 
-Credenziali nei secret del repo (Settings → Secrets and variables → Actions): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR` (cartella del sito sul server, con `/` finale).
+Credenziali nei secret del repo (Settings → Secrets and variables → Actions): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. La cartella remota (`/htdocs/` su Tophost) è scritta direttamente nel workflow.
 
 I font arrivano da Google Fonts.
 
