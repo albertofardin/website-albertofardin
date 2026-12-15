@@ -246,30 +246,63 @@
     backdrop-filter: none;
     border-bottom-color: transparent;
   }
-  .nav.top b {
+  .nav.top .brand {
     opacity: 0;
+    visibility: hidden;
     transform: translateY(6px);
+  }
+  /* 2. in cima: link più scuri in una capsula semitrasparente, leggibili sopra l'aurora */
+  .nav ul {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 8px 18px;
+    transition:
+      background 0.3s,
+      border-color 0.3s;
+  }
+  .nav.top ul {
+    background: color-mix(in srgb, var(--surface) 62%, transparent);
+    backdrop-filter: blur(10px);
+    border-color: color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .nav.top a {
+    color: var(--ink);
+    font-weight: 500;
   }
   .nav .wrap {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding-block: 14px;
+    height: 58px; /* +1px di bordo = 59px, usato dalla copertina */
   }
-  .nav b {
+  .nav .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font: 700 1.05rem/1 var(--f-display);
     letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav .brand img {
+    border-radius: 8px;
+    transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .nav .brand:hover img {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  .nav .brand {
     transition:
       opacity 0.3s,
-      transform 0.3s;
+      transform 0.3s,
+      visibility 0.3s;
   }
   .nav ul {
     list-style: none;
     display: flex;
     gap: clamp(12px, 2.5vw, 28px);
     margin: 0;
-    padding: 0;
     font-size: var(--s-sm);
   }
   .nav a {
@@ -288,11 +321,13 @@
   /* hero: copertina a tutto schermo; griglia di puntini che richiama il punto blu del nome */
   .hero {
     position: relative;
-    isolation: isolate;
-    overflow: clip;
+    z-index: 1; /* sopra la sezione successiva: il menu del CV può uscire dalla copertina */
     display: flex;
     flex-direction: column;
-    min-height: calc(100svh - 53px);
+    /* passa anche sotto l'header trasparente, così l'aurora parte dal bordo superiore */
+    margin-top: -59px;
+    padding-top: 59px;
+    min-height: 100svh;
   }
   .hero::before {
     content: "";
@@ -302,21 +337,58 @@
     background: radial-gradient(var(--line) 1.4px, transparent 1.6px) 0 0 / 22px 22px;
     mask-image: radial-gradient(ellipse 70% 60% at 72% 42%, #000 20%, transparent 75%);
   }
-  .hero::after {
-    content: "";
+  /* aurora: tre macchie di colore sfocate che si muovono lente dietro la copertina */
+  .aurora {
     position: absolute;
-    z-index: -1;
-    width: min(620px, 90vw);
-    aspect-ratio: 1;
-    top: 4%;
-    right: -6%;
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%);
-    animation: drift 16s ease-in-out infinite alternate;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    filter: blur(72px) saturate(1.15);
+    opacity: 0.6;
+    pointer-events: none;
   }
-  @keyframes drift {
+  .aurora span {
+    position: absolute;
+    width: 46vmax;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    animation: aurora-a 18s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(1) {
+    background: #3f5bea;
+    top: -22%;
+    right: -10%;
+  }
+  .aurora span:nth-child(2) {
+    background: #8b5cf6;
+    width: 38vmax;
+    bottom: -30%;
+    right: 20%;
+    animation-name: aurora-b;
+    animation-duration: 22s;
+  }
+  .aurora span:nth-child(3) {
+    background: #22d3ee;
+    width: 30vmax;
+    top: -14%;
+    left: -12%;
+    opacity: 0.55;
+    animation-name: aurora-c;
+    animation-duration: 26s;
+  }
+  @keyframes aurora-a {
     to {
-      transform: translate(-12%, 14%) scale(1.15);
+      transform: translate(-14vw, 16vh) scale(1.2);
+    }
+  }
+  @keyframes aurora-b {
+    to {
+      transform: translate(12vw, -18vh) scale(0.85);
+    }
+  }
+  @keyframes aurora-c {
+    to {
+      transform: translate(16vw, 10vh) scale(1.25);
     }
   }
   .hero > .wrap {
@@ -329,12 +401,28 @@
     align-items: end;
   }
   @media (min-width: 900px) {
+    /* spaziature, nome e foto si adattano all'altezza dello schermo: la fascia dei fatti resta nella prima schermata */
     .hero > .wrap {
       grid-template-columns: 1.55fr 1fr;
+      padding-block: clamp(20px, 5svh, 96px) clamp(20px, 4svh, 72px);
     }
-  }
-  .hero .label {
-    margin-bottom: 18px;
+    .hero h1 {
+      font-size: min(var(--s-hero), 12svh);
+    }
+    /* ritmo unico: nome+ruolo come blocco, poi testo e pulsanti con lo stesso stacco */
+    .hero-text {
+      align-self: center;
+      --hero-gap: clamp(28px, 5svh, 48px);
+    }
+    /* 5 etichette su due righe (3 + 2), centrate sotto la foto */
+    .portrait .float-tags {
+      justify-content: center;
+      margin-inline: -24px;
+    }
+    .hero .lead,
+    .hero .cta {
+      margin-top: var(--hero-gap);
+    }
   }
   .hero h1 {
     font-size: var(--s-hero);
@@ -343,26 +431,7 @@
     line-height: 0.92;
   }
   .hero h1 span {
-    display: inline-block;
     color: var(--accent);
-    animation: drop 1s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s both;
-  }
-  .hero h1:hover span {
-    animation: hop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
-  }
-  @keyframes drop {
-    from {
-      opacity: 0;
-      transform: translateY(-1.4em);
-    }
-    40% {
-      opacity: 1;
-    }
-  }
-  @keyframes hop {
-    40% {
-      transform: translateY(-0.35em) scale(1.15);
-    }
   }
   /* entrata a cascata */
   .hero .label,
@@ -413,7 +482,7 @@
     margin-top: 18px;
   }
   .hero .lead {
-    margin-top: 22px;
+    margin-top: 32px;
     font-size: 1.1875rem;
     line-height: 1.55;
     max-width: 54ch;
@@ -423,7 +492,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 30px;
+    margin-top: 32px;
   }
   .btn {
     display: inline-flex;
@@ -438,6 +507,73 @@
     transition:
       background 0.2s,
       color 0.2s;
+  }
+  .hero .cta {
+    position: relative;
+    z-index: 2;
+  }
+  /* pulsante secondario a vetro, come la capsula dei link nell'header */
+  .hero .btn:not(.primary) {
+    background: color-mix(in srgb, var(--surface) 62%, transparent);
+    backdrop-filter: blur(10px);
+    border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .hero .btn:not(.primary):hover,
+  .hero .cv-menu[open] .btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .cv-menu {
+    position: relative;
+  }
+  .cv-menu summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .cv-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .cv-menu svg {
+    transition: transform 0.2s;
+  }
+  .cv-menu[open] svg {
+    transform: rotate(180deg);
+  }
+  .cv-menu ul {
+    position: absolute;
+    z-index: 4;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    animation: rise 0.2s ease-out;
+  }
+  .cv-menu a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 18px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: var(--s-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .cv-menu a:hover,
+  .cv-menu a:focus-visible {
+    background: var(--accent-soft);
+  }
+  .cv-menu small {
+    font: 500 0.7rem var(--f-mono);
+    color: var(--muted);
   }
   .btn.primary {
     background: var(--ink);
@@ -456,11 +592,95 @@
   }
   @media (min-width: 900px) {
     .portrait {
-      max-width: 340px;
+      max-width: clamp(220px, calc((100svh - 330px) * 0.8), 340px);
     }
   }
   .portrait img {
     transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* carta blu sfalsata dietro la foto */
+  .portrait {
+    isolation: isolate;
+  }
+  .portrait figure {
+    position: relative;
+  }
+  .portrait figure::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 5 / 6;
+    border-radius: 22px;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.38) 50%, transparent 60%) 150% 0 / 250% 100% no-repeat;
+    animation: shine 7s ease-in-out 1.2s infinite;
+  }
+  @keyframes shine {
+    0% {
+      background-position: 150% 0;
+    }
+    35%,
+    100% {
+      background-position: -60% 0;
+    }
+  }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 5 / 6;
+    z-index: -1;
+    border-radius: 22px;
+    background: var(--accent);
+    transform: translate(14px, 14px) rotate(3deg);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .portrait:hover::before {
+    transform: translate(20px, 18px) rotate(6deg);
+  }
+  .float-tags {
+    list-style: none;
+    margin: 30px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .float-tags li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    font-size: var(--s-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .float-tags li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .lead-first {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .rotate {
+    display: inline-block;
+    color: var(--accent);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .portrait:hover img {
     transform: rotate(-2deg) scale(1.02);
@@ -472,13 +692,15 @@
   }
   .portrait img {
     border-radius: 22px;
-    border: 3px solid var(--accent);
+    border: 5px solid var(--surface);
+    box-shadow: 0 24px 48px -20px rgb(18 22 49 / 0.45);
     aspect-ratio: 5 / 6;
     object-fit: cover;
     width: 100%;
   }
   .portrait figcaption {
     position: absolute;
+    z-index: 1;
     left: -14px;
     bottom: 22px;
     background: var(--surface);
@@ -513,6 +735,8 @@
   }
   .facts {
     border-block: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+    backdrop-filter: blur(14px);
   }
   .facts .wrap {
     display: grid;
@@ -537,6 +761,8 @@
   /* sezioni */
   section {
     padding-block: clamp(64px, 9vw, 120px);
+    /* i link di navigazione portano al titolo, non al margine vuoto sopra di esso */
+    scroll-margin-top: calc(24px - clamp(64px, 9vw, 120px));
   }
   .head {
     display: grid;
@@ -1143,7 +1369,11 @@
 
 <nav class="nav" aria-label="Sezioni">
   <div class="wrap">
-    <b>Alberto Fardin</b>
+    <a class="brand" href="#"
+      ><img src="icon-192.png" alt="" width="30" height="30" /><span
+        >Alberto Fardin</span
+      ></a
+    >
     <ul>
       <li><a href="#nexus">Progetti</a></li>
       <li><a href="#esperienze">Esperienze</a></li>
@@ -1153,39 +1383,41 @@
 </nav>
 
 <header class="hero">
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap">
-    <div>
-      <p class="label">Portfolio · Padova</p>
+    <div class="hero-text">
       <h1>Alberto<br />Fardin<span>.</span></h1>
       <p class="role">Senior Software Engineer &amp; Creative Director</p>
       <p class="lead">
-        Progetto e costruisco prodotti digitali in cui l'interfaccia conta
-        quanto il codice. Per dieci anni ho sviluppato il PIM usato dai brand
+        <span class="lead-first"
+          >Progetto e costruisco
+          <span class="rotate" aria-hidden="true">prodotti digitali</span
+          ><span class="sr-only">prodotti digitali</span>,</span
+        ><br />
+        dove l'interfaccia conta quanto il codice. Per dieci anni ho sviluppato il PIM usato dai brand
         della moda italiana; oggi guido lo sviluppo del gestionale che fa vivere
         un'associazione di giochi di ruolo dal vivo.
       </p>
       <div class="cta">
         <a class="btn primary" href="#nexus">Guarda i progetti</a>
-        <a class="btn" href="mailto:info@albertofardin.it">Scrivimi</a>
-        <a
-          class="btn"
-          href="AlbertoFardin%20CV.pdf"
-          target="_blank"
-          rel="noopener"
-          >CV in PDF</a
-        >
-        <a
-          class="btn"
-          href="AlbertoFardin%20CV%20ENG.pdf"
-          target="_blank"
-          rel="noopener"
-          hreflang="en"
-          lang="en"
-          >CV in English</a
-        >
+        <details class="cv-menu">
+          <summary class="btn">
+            Scarica CV
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </summary>
+          <ul>
+            <li>
+              <a href="AlbertoFardin%20CV.pdf" target="_blank" rel="noopener">Italiano <small>PDF</small></a>
+            </li>
+            <li>
+              <a href="AlbertoFardin%20CV%20ENG.pdf" target="_blank" rel="noopener" hreflang="en" lang="en">English <small>PDF</small></a>
+            </li>
+          </ul>
+        </details>
       </div>
     </div>
-    <figure class="portrait">
+    <div class="portrait">
+      <figure>
       <img
         src="img/photo.webp"
         alt="Ritratto di Alberto Fardin"
@@ -1197,7 +1429,15 @@
         <b><span class="dot" aria-hidden="true"></span>Disponibile subito</b
         >Assunzione con agevolazioni NASpI
       </figcaption>
-    </figure>
+      </figure>
+      <ul class="float-tags" aria-label="Competenze principali">
+        <li>React · Next.js</li>
+        <li>TypeScript</li>
+        <li>UX/UI design</li>
+        <li>Team lead</li>
+        <li>Agile · Scrum</li>
+      </ul>
+    </div>
   </div>
   <div class="facts">
     <dl class="wrap" style="margin-block: 0">
@@ -2123,6 +2363,50 @@
   new IntersectionObserver(([e]) =>
     nav.classList.toggle("top", e.isIntersecting),
   ).observe(document.querySelector(".hero h1"));
+  // parola che cambia nel testo di presentazione (ferma con "riduci movimento")
+  const rotate = document.querySelector(".rotate");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const words = ["prodotti digitali", "web app", "design system", "gestionali"];
+    let w = 0;
+    setInterval(async () => {
+      await rotate.animate(
+        { opacity: [1, 0], transform: ["none", "translateY(-0.45em)"] },
+        { duration: 280, easing: "ease-in", fill: "forwards" },
+      ).finished;
+      rotate.textContent = words[++w % words.length];
+      rotate.animate(
+        { opacity: [0, 1], transform: ["translateY(0.45em)", "none"] },
+        { duration: 380, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "forwards" },
+      );
+    }, 2600);
+  }
+  // menu del CV: si chiude cliccando fuori o con Esc
+  const cvMenu = document.querySelector(".cv-menu");
+  document.addEventListener("click", (e) => {
+    if (cvMenu.open && !cvMenu.contains(e.target)) cvMenu.open = false;
+  });
+  cvMenu.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !cvMenu.open) return;
+    cvMenu.open = false;
+    cvMenu.querySelector("summary").focus();
+  });
+  // se durante lo scroll animato la pagina cambia altezza (immagini caricate strada facendo),
+  // a fine corsa riallinea la sezione richiesta
+  let pending = null;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    pending = a && a.hash ? document.querySelector(a.hash) : null;
+  });
+  addEventListener("scrollend", () => {
+    if (!pending) return;
+    const t = pending;
+    pending = null;
+    const want =
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+      parseFloat(getComputedStyle(t).scrollMarginTop);
+    if (Math.abs(t.getBoundingClientRect().top - want) > 4)
+      t.scrollIntoView({ behavior: "smooth" });
+  });
   const reveal = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
