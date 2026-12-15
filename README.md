@@ -6,8 +6,9 @@ Sito portfolio di Alberto Fardin: una sola pagina HTML statica, senza dipendenze
 
 ## Struttura
 
+Tutto il repo va online così com'è (tranne `.git*` e `.github/`, esclusi dal deploy).
+
 ```
-public/                  ← tutto ciò che va online, così com'è
 ├── index.html           ← il sito (testi, stile, script)
 ├── img/                 ← immagini WebP
 ├── *.pdf                ← CV italiano e inglese, lettera di presentazione
@@ -18,13 +19,13 @@ public/                  ← tutto ciò che va online, così com'è
 
 ## Aggiornare il sito
 
-Modifica `public/index.html` (o aggiungi file in `public/`) e apri il file nel browser per vederlo: le immagini si caricano dalla cartella `img/`, nessun passaggio intermedio.
+Modifica `index.html` (o aggiungi file nella cartella) e apri il file nel browser per vederlo: le immagini si caricano dalla cartella `img/`, nessun passaggio intermedio.
 
-Per convertire nuove immagini in WebP usa `cwebp`, per esempio `cwebp -q 72 -resize 1100 0 originale.png -o public/img/nome.webp`, e nel tag `<img>` indica `width` e `height` reali.
+Per convertire nuove immagini in WebP usa `cwebp`, per esempio `cwebp -q 72 -resize 1100 0 originale.png -o img/nome.webp`, e nel tag `<img>` indica `width` e `height` reali.
 
 ## Pubblicazione
 
-Automatica: ogni push su `main` avvia `.github/workflows/deploy.yml`, che carica via FTPS sul server Seeweb il contenuto di `public/`. Carica solo i file cambiati e non cancella file che non ha caricato lui. Si può rilanciare a mano da GitHub → Actions → Deploy → Run workflow.
+Automatica: ogni push su `main` avvia `.github/workflows/deploy.yml`, che carica via FTPS sul server Seeweb il contenuto del repo. Carica solo i file cambiati e non cancella file che non ha caricato lui. Si può rilanciare a mano da GitHub → Actions → Deploy → Run workflow.
 
 Credenziali nei secret del repo (Settings → Secrets and variables → Actions): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR` (cartella del sito sul server, con `/` finale).
 
@@ -35,4 +36,4 @@ I font arrivano da Google Fonts.
 - **Arcana Nexus**: screenshot estratti dalle guide PDF per giocatori e master (`arcanadomine/public/guide/`). Loghi delle campagne e foto dell'evento dalla cartella `public/` dello stesso repo.
 - **SeeCommerce**: immagini e loghi dei brand presi da seecommerce.it, © WARDA Srl. Prima di pubblicare conviene chiedere l'autorizzazione a WARDA.
 - **Ritratto**: ritagliato dal CV in PDF.
-- **Numeri di Arcana Nexus** (commit, modelli, endpoint, test): ricavati dal repository a ottobre 2026. Vanno aggiornati a mano in `public/index.html`.
+- **Numeri di Arcana Nexus** (commit, modelli, endpoint, test): ricavati dal repository a ottobre 2026. Vanno aggiornati a mano in `index.html`.
