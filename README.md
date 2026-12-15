@@ -33,7 +33,11 @@ Per convertire nuove immagini in WebP usa `cwebp`, per esempio `cwebp -q 72 -res
 
 ## Pubblicazione
 
-Carica `site/albertofardin.html` sul server di albertofardin.it con il nome `index.html`. È un unico file di circa 1,2 MB. I font arrivano da Google Fonts, il CV dal PDF già presente sul sito attuale (`/AlbertoFardin CV.pdf`).
+Automatica: ogni push su `main` avvia `.github/workflows/deploy.yml`, che lancia `build.py` e carica via FTPS sul server Seeweb `site/albertofardin.html` (come `index.html`) e tutti i PDF nella radice del repo. Si può rilanciare a mano da GitHub → Actions → Deploy → Run workflow.
+
+Credenziali nei secret del repo (Settings → Secrets and variables → Actions): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR` (cartella del sito sul server, con `/` finale).
+
+L'`index.html` è un unico file di circa 1,2 MB. I font arrivano da Google Fonts, il CV dal PDF già presente sul sito attuale (`/AlbertoFardin CV.pdf`).
 
 Anteprima privata su claude.ai: https://claude.ai/artifact/GYDXmCP1vYSFQQoJRmdVmr
 
