@@ -1,15 +1,67 @@
-<title>Alberto Fardin</title>
-<meta name="claude:viewport-fit-sides" content="cover" />
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Alberto Fardin · Senior Software Engineer &amp; Creative Director</title>
 <meta
   name="description"
-  content="Alberto Fardin, Senior Software Engineer & Creative Director. Portfolio: Arcana Nexus, SeeCommerce PXM, esperienze e competenze."
+  content="Portfolio di Alberto Fardin, Senior Software Engineer e Creative Director a Padova: oltre 10 anni di React.js, UX e guida di team. Casi studio Arcana Nexus e SeeCommerce PXM."
 />
+<link rel="canonical" href="https://www.albertofardin.it/" />
+<meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a0c1a" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:type" content="profile" />
+<meta property="og:locale" content="it_IT" />
+<meta property="og:site_name" content="Alberto Fardin" />
+<meta property="og:url" content="https://www.albertofardin.it/" />
+<meta property="og:title" content="Alberto Fardin · Senior Software Engineer &amp; Creative Director" />
+<meta
+  property="og:description"
+  content="Progetto e costruisco prodotti digitali in cui l'interfaccia conta quanto il codice. Casi studio, esperienze e CV."
+/>
+<meta property="og:image" content="https://www.albertofardin.it/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Alberto Fardin, Senior Software Engineer &amp; Creative Director" />
+<meta property="profile:first_name" content="Alberto" />
+<meta property="profile:last_name" content="Fardin" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alberto Fardin",
+    "jobTitle": "Senior Software Engineer & Creative Director",
+    "url": "https://www.albertofardin.it/",
+    "image": "https://www.albertofardin.it/img/photo.webp",
+    "email": "mailto:info@albertofardin.it",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Piombino Dese",
+      "addressRegion": "PD",
+      "addressCountry": "IT"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/albertofardin/",
+      "https://github.com/albertofardin"
+    ],
+    "knowsAbout": ["React", "Next.js", "TypeScript", "UX design", "Scrum", "Front-end development"]
+  }
+</script>
+<script>
+  document.documentElement.classList.add("js");
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
   href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
 />
+<link rel="preload" as="image" href="img/photo.webp" fetchpriority="high" />
 <style>
   /* Layout: colonna editoriale 1180px; due casi studio come fasce a tutta larghezza (Nexus = notte indaco fissa, SeeCommerce = carta), poi CV compatto e contatti. */
   :root {
@@ -40,7 +92,7 @@
     --s-lg: 1.375rem;
     --s-xl: clamp(1.75rem, 3.2vw, 2.5rem);
     --s-2xl: clamp(2.5rem, 6vw, 4.25rem);
-    --s-hero: clamp(3rem, 9vw, 6.75rem);
+    --s-hero: clamp(3.25rem, min(14vw, 9vw + 1rem), 6.75rem);
     --wrap: 1180px;
   }
   @media (prefers-color-scheme: dark) {
@@ -233,8 +285,43 @@
     }
   }
 
-  /* hero */
+  /* hero: copertina a tutto schermo; griglia di puntini che richiama il punto blu del nome */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 53px);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(var(--line) 1.4px, transparent 1.6px) 0 0 / 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 72% 42%, #000 20%, transparent 75%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: min(620px, 90vw);
+    aspect-ratio: 1;
+    top: 4%;
+    right: -6%;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%);
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    to {
+      transform: translate(-12%, 14%) scale(1.15);
+    }
+  }
   .hero > .wrap {
+    flex: 1;
+    align-content: center;
     display: grid;
     grid-template-columns: 1fr;
     gap: 40px;
@@ -256,7 +343,70 @@
     line-height: 0.92;
   }
   .hero h1 span {
+    display: inline-block;
     color: var(--accent);
+    animation: drop 1s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s both;
+  }
+  .hero h1:hover span {
+    animation: hop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-1.4em);
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+  @keyframes hop {
+    40% {
+      transform: translateY(-0.35em) scale(1.15);
+    }
+  }
+  /* entrata a cascata */
+  .hero .label,
+  .hero h1,
+  .hero .role,
+  .hero .lead,
+  .hero .cta,
+  .portrait {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero h1 {
+    animation-delay: 0.08s;
+  }
+  .hero .role {
+    animation-delay: 0.2s;
+  }
+  .hero .lead {
+    animation-delay: 0.28s;
+  }
+  .hero .cta {
+    animation-delay: 0.36s;
+  }
+  .portrait {
+    animation-delay: 0.18s;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+  /* comparsa delle sezioni allo scroll (classe "in" messa dallo script) */
+  @media (prefers-reduced-motion: no-preference) {
+    .js section > .wrap > * {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.8s,
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .js section > .wrap > .in {
+      opacity: 1;
+      transform: none;
+    }
   }
   .hero .role {
     font: 600 var(--s-lg)/1.3 var(--f-body);
@@ -301,8 +451,19 @@
   .portrait {
     position: relative;
     justify-self: start;
-    max-width: 340px;
+    max-width: min(300px, 82%);
     width: 100%;
+  }
+  @media (min-width: 900px) {
+    .portrait {
+      max-width: 340px;
+    }
+  }
+  .portrait img {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .portrait:hover img {
+    transform: rotate(-2deg) scale(1.02);
   }
   @media (min-width: 900px) {
     .portrait {
@@ -340,6 +501,15 @@
     background: #22a06b;
     margin-right: 6px;
     box-shadow: 0 0 0 4px rgb(34 160 107 / 0.18);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(34 160 107 / 0.45);
+    }
+    100% {
+      box-shadow: 0 0 0 10px rgb(34 160 107 / 0);
+    }
   }
   .facts {
     border-block: 1px solid var(--line);
@@ -968,11 +1138,14 @@
     cursor: pointer;
   }
 </style>
+</head>
+<body>
 
 <nav class="nav" aria-label="Sezioni">
   <div class="wrap">
     <b>Alberto Fardin</b>
     <ul>
+      <li><a href="#nexus">Progetti</a></li>
       <li><a href="#esperienze">Esperienze</a></li>
       <li class="keep"><a href="#contatti">Contatti</a></li>
     </ul>
@@ -996,14 +1169,14 @@
         <a class="btn" href="mailto:info@albertofardin.it">Scrivimi</a>
         <a
           class="btn"
-          href="https://www.albertofardin.it/AlbertoFardin%20CV.pdf"
+          href="AlbertoFardin%20CV.pdf"
           target="_blank"
           rel="noopener"
           >CV in PDF</a
         >
         <a
           class="btn"
-          href="https://www.albertofardin.it/AlbertoFardin%20CV%20ENG.pdf"
+          href="AlbertoFardin%20CV%20ENG.pdf"
           target="_blank"
           rel="noopener"
           hreflang="en"
@@ -1014,8 +1187,9 @@
     </div>
     <figure class="portrait">
       <img
-        src="{{photo}}"
+        src="img/photo.webp"
         alt="Ritratto di Alberto Fardin"
+        fetchpriority="high"
         width="680"
         height="816"
       />
@@ -1111,7 +1285,7 @@
       </div>
       <img
         class="zoom"
-        src="{{dashboard}}"
+        src="img/dashboard.webp"
         alt="Dashboard di una campagna in Arcana Nexus: prossimo evento, personaggio con punti esperienza, azioni da gestire"
         width="1280"
         height="800"
@@ -1229,10 +1403,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{bacheca}}"
+              src="img/bacheca.webp"
               alt="Bacheca di Arcana Nexus con le campagne e i prossimi eventi"
-              loading="lazy"
-            />
+              loading="lazy" width="1100" height="688" />
           </div>
           <figcaption>
             Dopo l'accesso si atterra sulla Bacheca: un saluto personale, il
@@ -1250,10 +1423,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{vetrina}}"
+              src="img/vetrina.webp"
               alt="Sito vetrina pubblico di una campagna"
-              loading="lazy"
-            />
+              loading="lazy" width="900" height="1125" />
           </div>
           <figcaption>
             Ogni campagna ha un sito vetrina all'indirizzo del suo slug:
@@ -1271,10 +1443,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{lore}}"
+              src="img/lore.webp"
               alt="Pagina di ambientazione con testo formattato e immagini"
-              loading="lazy"
-            />
+              loading="lazy" width="900" height="1063" />
           </div>
           <figcaption>
             Le pagine di ambientazione si scrivono con un editor Tiptap:
@@ -1293,10 +1464,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{masterview}}"
+              src="img/masterview.webp"
               alt="Scheda personaggio in modalità master"
-              loading="lazy"
-            />
+              loading="lazy" width="900" height="938" />
           </div>
           <figcaption>
             In Master View lo staff modifica ogni campo della scheda e decide,
@@ -1313,10 +1483,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{missive}}"
+              src="img/missive.webp"
               alt="Scrittura di una nuova missiva"
-              loading="lazy"
-            />
+              loading="lazy" width="1100" height="688" />
           </div>
           <figcaption>
             Le missive sono la posta in gioco tra personaggi, PNG e staff, con
@@ -1334,10 +1503,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{feature}}"
+              src="img/feature.webp"
               alt="Configurazione della feature Progressi e Talenti"
-              loading="lazy"
-            />
+              loading="lazy" width="1100" height="841" />
           </div>
           <figcaption>
             Missive, downtime, progressi e "Chiedi allo staff" sono feature
@@ -1355,10 +1523,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{report}}"
+              src="img/report.webp"
               alt="Report dei personaggi per razza, classe e stato"
-              loading="lazy"
-            />
+              loading="lazy" width="1100" height="688" />
           </div>
           <figcaption>
             Il report fotografa la campagna: personaggi per razza, per classe,
@@ -1376,10 +1543,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{stampa}}"
+              src="img/stampa.webp"
               alt="Area stampa con anteprima del layout"
-              loading="lazy"
-            />
+              loading="lazy" width="1100" height="841" />
           </div>
           <figcaption>
             L'Area Stampa è un piccolo editor di impaginazione basato su pdfme:
@@ -1397,10 +1563,9 @@
           <div class="browser">
             <img
               class="zoom"
-              src="{{bilancio}}"
+              src="img/bilancio.webp"
               alt="Bilancio della campagna con grafico e movimenti"
-              loading="lazy"
-            />
+              loading="lazy" width="1100" height="841" />
           </div>
           <figcaption>
             Il bilancio raccoglie da solo le iscrizioni pagate con PayPal e i
@@ -1441,7 +1606,7 @@
         <li>
           <img
             class="zoom"
-            src="{{m_P_p03_1}}"
+            src="img/m_P_p03_1.webp"
             alt="Bacheca su smartphone"
             loading="lazy"
             width="420"
@@ -1452,7 +1617,7 @@
         <li>
           <img
             class="zoom"
-            src="{{m_P_p04_1}}"
+            src="img/m_P_p04_1.webp"
             alt="Dashboard di campagna su smartphone"
             loading="lazy"
             width="420"
@@ -1463,7 +1628,7 @@
         <li>
           <img
             class="zoom"
-            src="{{m_P_p05_1}}"
+            src="img/m_P_p05_1.webp"
             alt="Scheda personaggio su smartphone"
             loading="lazy"
             width="420"
@@ -1474,7 +1639,7 @@
         <li>
           <img
             class="zoom"
-            src="{{m_P_p06_2}}"
+            src="img/m_P_p06_2.webp"
             alt="Conversazione di missive su smartphone"
             loading="lazy"
             width="420"
@@ -1485,7 +1650,7 @@
         <li>
           <img
             class="zoom"
-            src="{{m_P_p09_2}}"
+            src="img/m_P_p09_2.webp"
             alt="Pagina di ambientazione su smartphone"
             loading="lazy"
             width="420"
@@ -1499,28 +1664,26 @@
     <div class="camps">
       <div class="rule"><p class="label">Le campagne di Arcana Domine</p></div>
       <ul>
-        <li><img src="{{cp_1801}}" alt="1801" loading="lazy" /></li>
-        <li><img src="{{cp_heres}}" alt="Heres Aessigea" loading="lazy" /></li>
+        <li><img src="img/cp_1801.webp" alt="1801" loading="lazy" width="160" height="160" /></li>
+        <li><img src="img/cp_heres.webp" alt="Heres Aessigea" loading="lazy" width="439" height="160" /></li>
         <li>
-          <img src="{{cp_isola}}" alt="L'isola dei dannati" loading="lazy" />
+          <img src="img/cp_isola.webp" alt="L'isola dei dannati" loading="lazy" width="439" height="160" />
         </li>
-        <li><img src="{{cp_kor}}" alt="Kor-35" loading="lazy" /></li>
+        <li><img src="img/cp_kor.webp" alt="Kor-35" loading="lazy" width="160" height="160" /></li>
         <li>
           <img
-            src="{{cp_nuovafrontiera}}"
+            src="img/cp_nuovafrontiera.webp"
             alt="Nuova Frontiera"
-            loading="lazy"
-          />
+            loading="lazy" width="220" height="160" />
         </li>
         <li>
           <img
-            src="{{cp_postitalica}}"
+            src="img/cp_postitalica.webp"
             alt="Post-Italica 2125"
-            loading="lazy"
-          />
+            loading="lazy" width="160" height="160" />
         </li>
         <li>
-          <img src="{{cp_rhymil}}" alt="Rhymil, una nuova era" loading="lazy" />
+          <img src="img/cp_rhymil.webp" alt="Rhymil, una nuova era" loading="lazy" width="155" height="160" />
         </li>
       </ul>
     </div>
@@ -1528,10 +1691,9 @@
     <div class="larp">
       <img
         class="zoom"
-        src="{{larp}}"
+        src="img/larp.webp"
         alt="Battaglia durante un evento Arcana Domine del 2023"
-        loading="lazy"
-      />
+        loading="lazy" width="1400" height="700" />
       <div>
         <p class="label">Per chi è fatto</p>
         <p class="prose" style="margin-top: 12px">
@@ -1569,7 +1731,7 @@
       <div>
         <img
           class="sc-logo"
-          src="{{sc_logo}}"
+          src="img/sc_logo.webp"
           alt="SeeCommerce"
           width="300"
           height="38"
@@ -1614,7 +1776,7 @@
     <figure class="shot" style="margin-top: 56px">
       <img
         class="zoom"
-        src="{{sc_journey}}"
+        src="img/sc_journey.webp"
         alt="Schema del percorso dei contenuti prodotto: dalle fonti all'API headless verso i canali di vendita"
         loading="lazy"
         width="1200"
@@ -1630,10 +1792,9 @@
       <figure class="shot">
         <img
           class="zoom"
-          src="{{sc_schede}}"
+          src="img/sc_schede.webp"
           alt="Schede prodotto personalizzate per canale"
-          loading="lazy"
-        />
+          loading="lazy" width="817" height="506" />
         <figcaption>
           Schede prodotto diverse per ogni canale, con traduzioni e categorie
           dedicate.
@@ -1642,10 +1803,9 @@
       <figure class="shot">
         <img
           class="zoom"
-          src="{{sc_team}}"
+          src="img/sc_team.webp"
           alt="Strumenti di collaborazione tra fotografi, copywriter e altri ruoli"
-          loading="lazy"
-        />
+          loading="lazy" width="900" height="978" />
         <figcaption>
           Workflow di team: fotografo, copywriter e approvatori lavorano sullo
           stesso articolo, con ruoli e permessi.
@@ -1658,26 +1818,24 @@
         <p class="label">Alcuni brand che usano SeeCommerce</p>
       </div>
       <ul>
-        <li><img src="{{cl_buccellati}}" alt="Buccellati" loading="lazy" /></li>
+        <li><img src="img/cl_buccellati.webp" alt="Buccellati" loading="lazy" width="360" height="160" /></li>
         <li>
           <img
-            src="{{cl_brunellocuccinelli}}"
+            src="img/cl_brunellocuccinelli.webp"
             alt="Brunello Cucinelli"
-            loading="lazy"
-          />
+            loading="lazy" width="360" height="160" />
         </li>
         <li>
           <img
             class="small"
-            src="{{cl_calzedonia}}"
+            src="img/cl_calzedonia.webp"
             alt="Calzedonia Group"
-            loading="lazy"
-          />
+            loading="lazy" width="192" height="101" />
         </li>
-        <li><img src="{{cl_campagnolo}}" alt="Campagnolo" loading="lazy" /></li>
-        <li><img src="{{cl_Missoni}}" alt="Missoni" loading="lazy" /></li>
-        <li><img src="{{cl_Vibram}}" alt="Vibram" loading="lazy" /></li>
-        <li><img src="{{cl_grunland}}" alt="Grunland" loading="lazy" /></li>
+        <li><img src="img/cl_campagnolo.webp" alt="Campagnolo" loading="lazy" width="360" height="160" /></li>
+        <li><img src="img/cl_Missoni.webp" alt="Missoni" loading="lazy" width="360" height="160" /></li>
+        <li><img src="img/cl_Vibram.webp" alt="Vibram" loading="lazy" width="360" height="160" /></li>
+        <li><img src="img/cl_grunland.webp" alt="Grunland" loading="lazy" width="360" height="160" /></li>
       </ul>
       <p style="font-size: var(--s-sm); color: var(--muted)">
         Fonte:
@@ -1931,14 +2089,14 @@
         <dt class="label">Curriculum</dt>
         <dd>
           <a
-            href="https://www.albertofardin.it/AlbertoFardin%20CV.pdf"
+            href="AlbertoFardin%20CV.pdf"
             target="_blank"
             rel="noopener"
             >Italiano</a
           >
           ·
           <a
-            href="https://www.albertofardin.it/AlbertoFardin%20CV%20ENG.pdf"
+            href="AlbertoFardin%20CV%20ENG.pdf"
             target="_blank"
             rel="noopener"
             hreflang="en"
@@ -1965,6 +2123,18 @@
   new IntersectionObserver(([e]) =>
     nav.classList.toggle("top", e.isIntersecting),
   ).observe(document.querySelector(".hero h1"));
+  const reveal = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        reveal.unobserve(e.target);
+      }),
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  document
+    .querySelectorAll("section > .wrap > *")
+    .forEach((el) => reveal.observe(el));
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   function select(tab) {
     tabs.forEach((t) => {
@@ -1998,3 +2168,5 @@
     } else if (e.target === lb || e.target.id === "lb-close") lb.close();
   });
 </script>
+</body>
+</html>

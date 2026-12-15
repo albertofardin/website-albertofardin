@@ -13,13 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build
-        run: |
-          python3 build.py .
-          mkdir dist
-          cp site/albertofardin.html dist/index.html
-          cp *.pdf dist/
-
       # Uploads only changed files; never deletes files it did not upload itself.
       - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -28,4 +21,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_DIR }}
           protocol: ftps
-          local-dir: ./dist/
+          local-dir: ./public/
